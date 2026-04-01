@@ -1,0 +1,118 @@
+.game-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.hud {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.shape-hitbox {
+  position: absolute;
+  top: -120px;
+  animation-name: fall;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* Add 20px invisible hit area on all sides */
+  padding: 20px;
+  box-sizing: content-box;
+  margin: -20px;
+}
+
+.shape-visual {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.1s ease;
+}
+
+.shape-hitbox:active .shape-visual {
+  transform: scale(0.85);
+}
+
+.circle .shape-visual {
+  border-radius: 50%;
+}
+
+.triangle .shape-visual {
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.square .shape-visual {
+  /* Default is square */
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(100vh + 200px));
+  }
+}
+
+.game-over-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.game-over-modal {
+  background-color: #333;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border: 2px solid #555;
+}
+
+.game-over-modal h1 {
+  margin-top: 0;
+  color: #ff5f5f;
+  font-size: 48px;
+}
+
+.game-over-modal p {
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.game-over-modal button {
+  background-color: #5fff5f;
+  color: #1a1a1a;
+  border: none;
+  padding: 15px 40px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.game-over-modal button:hover {
+  background-color: #4edb4e;
+}
